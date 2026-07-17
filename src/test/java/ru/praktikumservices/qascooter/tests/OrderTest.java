@@ -1,20 +1,15 @@
 package ru.praktikumservices.qascooter.tests;
 
-import org.junit.After;
 import org.junit.Assert;
-import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.junit.runners.Parameterized;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.chrome.ChromeDriver;
-import org.openqa.selenium.chrome.ChromeOptions;
 import ru.praktikumservices.qascooter.pages.MainPage;
 import ru.praktikumservices.qascooter.pages.OrderPage;
 
 @RunWith(Parameterized.class)
-    public class OrderTest {
-        private WebDriver driver;
+    public class OrderTest extends TestForOptim {
         private final String name;
         private final String lastName;
         private final String address;
@@ -48,17 +43,10 @@ import ru.praktikumservices.qascooter.pages.OrderPage;
             };
         }
 
-        @Before
-        public void setUp() {
-            io.github.bonigarcia.wdm.WebDriverManager.chromedriver().setup();
-            ChromeOptions options = new ChromeOptions();
-            options.addArguments("--no-sandbox", "--headless", "--disable-dev-shm-usage");
-            driver = new ChromeDriver(options);
-        }
 
         @Test
         public void testOrderSuccess() {
-            driver.get("https://qa-scooter.praktikum-services.ru/");
+            driver.get(BASE_URL);
             MainPage mainPage = new MainPage(driver);
             mainPage.clickCookieButton();
             if ("top".equals(buttonLocation)) {
@@ -76,9 +64,5 @@ import ru.praktikumservices.qascooter.pages.OrderPage;
 
         }
 
-        @After
-        public void tearDown() {
-            driver.quit();
-        }
     }
 
